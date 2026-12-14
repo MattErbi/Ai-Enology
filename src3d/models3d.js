@@ -500,7 +500,9 @@ const BUILDERS = {
     const headFace = std(0xffffff, { map: headTex, roughness: 0.75 }); clip.push(headFace);
     const headSide = std(0x8f6236, { roughness: 0.85 }); clip.push(headSide);
     const heads = new THREE.Group(); const hy = H / 2 - 0.06;
-    for (const s of [1, -1]) { const h = new THREE.Mesh(new THREE.CylinderGeometry(Re - T + 0.002, Re - T + 0.002, 0.035, 72), [headSide, headFace, headFace]); h.position.y = s * hy; heads.add(h); }
+    const headTexB = headTex.clone(); headTexB.center.set(0.5, 0.5); headTexB.rotation = Math.PI; headTexB.needsUpdate = true;
+    const headFaceB = std(0xffffff, { map: headTexB, roughness: 0.75 }); clip.push(headFaceB);
+    for (const s of [1, -1]) { const fc = s === 1 ? headFace : headFaceB; const h = new THREE.Mesh(new THREE.CylinderGeometry(Re - T + 0.002, Re - T + 0.002, 0.035, 72), [headSide, fc, fc]); h.position.y = s * hy; heads.add(h); }
     // Cerchi in ferro
     const hoopTex = canvasTex(64, 64, (x) => { x.fillStyle = '#7a8087'; x.fillRect(0, 0, 64, 64); for (let i = 0; i < 200; i++) { x.fillStyle = Math.random() < 0.5 ? 'rgba(40,40,45,.25)' : 'rgba(200,200,205,.2)'; x.fillRect(Math.random() * 64, Math.random() * 64, 2, 2); } }, { repeat: [12, 1] });
     const hoopMat = std(0xffffff, { map: hoopTex, metalness: 0.85, roughness: 0.42 }); clip.push(hoopMat);

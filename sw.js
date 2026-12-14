@@ -1,6 +1,6 @@
 // Service worker: l'app funziona offline dopo la prima visita.
 // Aumenta VERSION a ogni rilascio per forzare l'aggiornamento della cache.
-const VERSION = 'aie-v3';
+const VERSION = 'aie-v4';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'js/app.js', 'js/a11y.js', 'js/content.js', 'js/exercises.js', 'js/quiz.js', 'js/viz.js', 'js/analyze.js', 'js/mydocs.js',
