@@ -1,0 +1,20 @@
+# Dispensa di esempio: la fermentazione alcolica
+
+## 1. La fermentazione alcolica
+La fermentazione alcolica è il processo con cui i lieviti trasformano gli zuccheri del mosto in alcol etilico e anidride carbonica.
+Il lievito principale è Saccharomyces cerevisiae, che lavora bene tra 15 e 30 °C. Durante la fermentazione si libera calore, quindi il mosto si scalda.
+Per ottenere 1 % vol di alcol servono circa 16,83 g/L di zuccheri. Un mosto con 220 g/L di zuccheri produce quindi circa 13 % vol di alcol.
+La fermentazione alcolica può fermarsi prima della fine: in questo caso si parla di fermentazione arenata. Le cause principali sono la carenza di azoto assimilabile, la temperatura troppo alta e l'eccesso di alcol.
+Il lievito ha bisogno di azoto assimilabile per moltiplicarsi. Una carenza di azoto assimilabile rallenta la fermentazione alcolica.
+
+## 2. Il controllo della temperatura
+Nei vini bianchi la temperatura di fermentazione è più bassa, circa 14-18 °C, per conservare gli aromi. Nei rossi si arriva a 25-30 °C per estrarre colore e tannini dalle bucce.
+Il calore prodotto dai lieviti viene tolto con la camicia di raffreddamento del tino. La camicia è un'intercapedine in cui scorre acqua fredda.
+Il calore da togliere si calcola con la formula Q = m × c × ΔT, dove m è la massa del mosto e c il calore specifico. Un impianto da 10 kW toglie 10 kJ ogni secondo.
+Un controllo insufficiente della temperatura aumenta il rischio di fermentazione arenata e di perdita degli aromi.
+
+## 3. L'anidride solforosa
+L'anidride solforosa è un conservante con azione antisettica e antiossidante. La parte attiva contro i microbi è l'anidride solforosa molecolare.
+L'anidride solforosa molecolare dipende dalla anidride solforosa libera e dal pH: più il pH è basso, più la frazione molecolare è alta.
+A pH 3,4 con 30 mg/L di anidride solforosa libera si hanno circa 0,75 mg/L di anidride solforosa molecolare.
+Il metabisolfito di potassio contiene circa il 57 % di anidride solforosa e si usa per aggiungerla al vino.

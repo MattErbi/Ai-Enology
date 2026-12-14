@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="crema">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ai-Enology · Studiare enologia in modo semplice</title>
+  <meta name="description" content="Web app di studio per Viticoltura ed Enologia: spiegazioni brevi, immagini, modelli 3D ed esercizi passo-passo. Pensata anche per chi ha dislessia o discalculia.">
+  <meta name="theme-color" content="#7b2d3b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ai-Enology">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Applica subito le preferenze di lettura (evita il "lampeggio" iniziale).
+    try {
+      const s = JSON.parse(localStorage.getItem('aie.settings') || '{}'), r = document.documentElement;
+      if (s.theme) r.dataset.theme = s.theme;
+      if (s.font) r.dataset.font = s.font;
+      if (s.motion) r.dataset.motion = s.motion;
+      const set = (k, v) => v != null && r.style.setProperty(k, v);
+      if (s.size) set('--fs', s.size + '%');
+      if (s.lh) set('--lh', s.lh);
+      if (s.ls != null) set('--ls', s.ls + 'em');
+      if (s.ws != null) set('--ws', s.ws + 'em');
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#view">Vai al contenuto</a>
+  <header class="top">
+    <a class="brand" href="#/"><img src="icons/icon.svg" alt="" width="34" height="34"><span>Ai-Enology</span></a>
+    <span class="spacer"></span>
+    <a class="btn small ghost" href="#/info" data-nav="info" aria-label="Info e installazione">ℹ️</a>
+    <button class="btn small ghost" id="btn-a11y" aria-haspopup="dialog">🔧 Lettura</button>
+  </header>
+  <nav class="tabs" aria-label="Sezioni principali">
+    <a href="#/" data-nav="home"><span class="ic" aria-hidden="true">🏠</span>Home</a>
+    <a href="#/mio" data-nav="mio"><span class="ic" aria-hidden="true">📄</span>Il mio file</a>
+    <a href="#/argomenti" data-nav="argomenti"><span class="ic" aria-hidden="true">📖</span>Studia</a>
+    <a href="#/esercizi" data-nav="esercizi"><span class="ic" aria-hidden="true">🧮</span>Esercizi</a>
+    <a href="#/3d" data-nav="3d"><span class="ic" aria-hidden="true">🧊</span>3D</a>
+    <a href="#/quiz" data-nav="quiz"><span class="ic" aria-hidden="true">✅</span>Quiz</a>
+  </nav>
+  <main id="view" tabindex="-1"><p>Caricamento…</p></main>
+  <footer>
+    Ai-Enology · progetto open source ·
+    <a href="https://github.com/matterbi/ai-enology" rel="noopener">codice su GitHub</a> ·
+    strumento di studio non ufficiale, non affiliato all'Università di Trento.
+  </footer>
+
+  <dialog id="a11y" aria-labelledby="a11y-t">
+    <div class="dh"><h2 id="a11y-t">Come preferisci leggere?</h2><button class="btn small" id="a11y-close">Chiudi ✕</button></div>
+    <div class="db">
+      <fieldset><legend>Colori</legend>
+        <div class="seg" data-group="theme">
+          <button class="chip" data-v="crema">Crema</button><button class="chip" data-v="chiaro">Chiaro</button>
+          <button class="chip" data-v="giallo">Giallo</button><button class="chip" data-v="scuro">Scuro</button>
+          <button class="chip" data-v="contrasto">Contrasto alto</button>
+        </div>
+      </fieldset>
+      <fieldset><legend>Carattere</legend>
+        <div class="seg" data-group="font">
+          <button class="chip" data-v="verdana">Verdana</button><button class="chip" data-v="trebuchet">Trebuchet</button>
+          <button class="chip" data-v="arial">Arial</button><button class="chip" data-v="mono">Monospazio</button>
+        </div>
+      </fieldset>
+      <fieldset><legend>Dimensioni e spazi</legend>
+        <label for="r-size">Grandezza testo: <output id="o-size"></output></label>
+        <input type="range" id="r-size" min="100" max="160" step="5">
+        <label for="r-lh">Spazio tra le righe: <output id="o-lh"></output></label>
+        <input type="range" id="r-lh" min="1.4" max="2.4" step="0.1">
+        <label for="r-ls">Spazio tra le lettere: <output id="o-ls"></output></label>
+        <input type="range" id="r-ls" min="0" max="0.2" step="0.01">
+        <label for="r-ws">Spazio tra le parole: <output id="o-ws"></output></label>
+        <input type="range" id="r-ws" min="0" max="0.5" step="0.02">
+      </fieldset>
+      <fieldset><legend>Aiuti</legend>
+        <div class="row">
+          <button class="btn small" id="t-ruler" aria-pressed="false">📏 Righello di lettura</button>
+          <button class="btn small" id="t-motion" aria-pressed="false">🐢 Meno animazioni</button>
+          <button class="btn small" id="t-short" aria-pressed="false">✂️ Solo l'essenziale</button>
+        </div>
+        <label for="r-rate" style="margin-top:.6rem;display:block">Velocità della voce: <output id="o-rate"></output></label>
+        <input type="range" id="r-rate" min="0.6" max="1.4" step="0.1">
+      </fieldset>
+      <button class="btn ghost" id="a11y-reset">Ripristina impostazioni</button>
+    </div>
+  </dialog>
+  <div class="ruler" id="ruler" aria-hidden="true"></div>
+  <script type="importmap">{"imports":{}}</script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
