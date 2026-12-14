@@ -1,9 +1,9 @@
 // Service worker: l'app funziona offline dopo la prima visita.
 // Aumenta VERSION a ogni rilascio per forzare l'aggiornamento della cache.
-const VERSION = 'aie-v1';
+const VERSION = 'aie-v2';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
-  'js/app.js', 'js/a11y.js', 'js/content.js', 'js/exercises.js', 'js/quiz.js', 'js/viz.js',
+  'js/app.js', 'js/a11y.js', 'js/content.js', 'js/exercises.js', 'js/quiz.js', 'js/viz.js', 'js/analyze.js', 'js/mydocs.js',
   'vendor/models3d.js', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
 ];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });

@@ -189,3 +189,19 @@ footer { max-width: 1080px; margin: 2rem auto 0; padding: 1rem; color: var(--mut
 .progress strong { font-size: 1.8rem; display: block; color: var(--accent); }
 table.t { border-collapse: collapse; width: 100%; font-size: .92rem; }
 table.t th, table.t td { border: 2px solid var(--line); padding: .4rem .6rem; text-align: left; }
+
+/* Il mio file */
+.dropzone { text-align: center; border-style: dashed; cursor: pointer; margin: 1rem 0; }
+textarea { font: inherit; letter-spacing: inherit; width: 100%; padding: .6rem; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: var(--text); margin: .5rem 0; }
+mark { background: color-mix(in srgb, #ffd54a 55%, var(--surface)); color: inherit; border-radius: 4px; padding: 0 .15em; }
+.flash { width: 100%; min-height: 12rem; display: grid; place-items: center; text-align: center; font: inherit; letter-spacing: inherit; color: var(--text); cursor: pointer; gap: .4rem; font-size: 1.15rem; }
+.flash small { color: var(--muted); display: block; }
+.flash strong { font-size: 1.6rem; color: var(--accent); }
+.mm { display: grid; gap: 1rem; }
+.mm-root { background: var(--accent); color: var(--accent-ink); font-weight: 700; text-align: center; border-radius: 999px; padding: .8rem 1.2rem; font-size: 1.15rem; }
+.mm-branches { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); position: relative; }
+.mm-b { display: block; text-decoration: none; color: var(--text); background: var(--surface); border: 3px solid var(--c); border-left-width: 12px; border-radius: 14px; padding: .6rem .8rem; }
+.mm-b b { display: block; margin-bottom: .3rem; }
+.mm-k { display: flex; flex-wrap: wrap; gap: .3rem; }
+.mm-k i { font-style: normal; font-size: .82rem; background: var(--surface2); border-radius: 999px; padding: .05rem .6rem; letter-spacing: 0; }
+.brand span{white-space:nowrap}.top .btn{padding:.3rem .7rem}

@@ -22,11 +22,11 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm test
-      - run: npm run build:3d
+      - run: npm run build
       - name: Prepara il sito (solo file pubblici)
         run: |
           mkdir _site
-          cp -r index.html manifest.webmanifest sw.js css js vendor icons .nojekyll _site/
+          cp -r index.html manifest.webmanifest sw.js css js vendor icons demo .nojekyll _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }

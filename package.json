@@ -7,10 +7,14 @@
   "scripts": {
     "build:3d": "esbuild src3d/models3d.js --bundle --minify --format=esm --outfile=vendor/models3d.js",
     "start": "python3 -m http.server 8080",
-    "test": "node tests/logic.test.mjs"
+    "test": "node tests/logic.test.mjs",
+    "build:docs": "esbuild src/docparse.js --bundle --minify --format=esm --outfile=vendor/docparse.js && cp node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs vendor/pdf.worker.mjs",
+    "build": "npm run build:3d && npm run build:docs"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "fflate": "^0.8.4",
+    "pdfjs-dist": "^6.5.438"
   }
 }

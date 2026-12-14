@@ -29,4 +29,15 @@ for (const ex of EXERCISES) for (let i = 0; i < 300; i++) {
   assert.ok(!sol.error, `${ex.id}: gen non valido ${JSON.stringify(v)}`);
   assert.ok(Number.isFinite(sol.answer) && sol.steps.length >= 2, ex.id);
 }
+
+// Analisi del file dello studente
+import fs from 'node:fs';
+import { analyze, search, splitSentences } from '../js/analyze.js';
+const an = analyze(fs.readFileSync(new URL('./sample-dispensa.txt', import.meta.url), 'utf8'), { title: 'T' });
+assert.equal(an.sections.length, 3);
+assert.ok(an.summary.length >= 4 && an.terms.length >= 8 && an.cards.length >= 8 && an.quiz.length >= 6);
+assert.ok(an.terms.some((t) => /azoto assimilabile/.test(t.term)));
+for (const q of an.quiz) { assert.ok(q.q.includes('_____')); assert.equal(new Set(q.o).size, q.o.length, 'opzioni duplicate'); assert.equal(q.a, 0); }
+assert.ok(search(an, 'quanto zucchero per un grado di alcol', 3).some((r) => r.se.includes('16,83')));
+assert.equal(splitSentences('Vedi es. il mosto. Poi fermenta a 20 °C. Fine.').length, 3);
 console.log('OK: tutti i test superati');

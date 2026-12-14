@@ -29,6 +29,8 @@ const routes = [
   [/^\/3d\/([\w-]+)$/, modelPage],
   [/^\/quiz(?:\/([\w-]+))?$/, quizPage],
   [/^\/info$/, infoPage],
+  [/^\/mio$/, myList],
+  [/^\/mio\/([\w-]+)$/, myDoc],
 ];
 
 async function route() {
@@ -38,7 +40,7 @@ async function route() {
   let fn = null, args = [];
   for (const [re, f] of routes) { const m = path.match(re); if (m) { fn = f; args = m.slice(1); break; } }
   const section = path.split('/')[1] || 'home';
-  const nav = { '': 'home', argomenti: 'argomenti', argomento: 'argomenti', esercizi: 'esercizi', '3d': '3d', quiz: 'quiz', info: 'info' }[section] || 'home';
+  const nav = { '': 'home', argomenti: 'argomenti', argomento: 'argomenti', esercizi: 'esercizi', '3d': '3d', quiz: 'quiz', info: 'info', mio: 'mio' }[section] || 'home';
   $$('.tabs a').forEach((a) => (a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   try { await (fn || notFound)(...args); } catch (e) { console.error(e); view.innerHTML = `<div class="card"><h1>Ops, qualcosa non va</h1><p>${e.message}</p><a class="btn" href="#/">Torna alla home</a></div>`; }
   view.focus({ preventScroll: true });
@@ -57,10 +59,11 @@ function home() {
     <section class="hero">
       <h1>Studia enologia, un passo alla volta 🍇</h1>
       <p>Spiegazioni brevi, immagini, modelli 3D ed esercizi in cui i calcoli ti aiuta a fare l'app. Pensata per studenti di Viticoltura ed Enologia, anche con dislessia o discalculia.</p>
-      <div class="row"><a class="btn primary" href="#/argomenti">📖 Inizia a studiare</a><a class="btn" href="#/esercizi">🧮 Fai un esercizio</a></div>
+      <div class="row"><a class="btn primary" href="#/mio">📄 Carica il tuo file</a><a class="btn" href="#/argomenti">📖 Argomenti pronti</a><a class="btn" href="#/esercizi">🧮 Esercizi</a></div>
     </section>
     <h2>Come ti aiuta</h2>
     <div class="grid">
+      <a class="card" href="#/mio"><span class="big">📄</span><h3>Parti dal tuo file</h3><p>Carica un PDF o una dispensa: l'app crea riassunto, mappa, flashcard e quiz dal TUO materiale.</p></a>
       <div class="card"><span class="big">✂️</span><h3>Poche parole</h3><p>Ogni argomento ha 4–6 punti chiave con un'icona. I dettagli sono nascosti: li apri solo se vuoi.</p></div>
       <div class="card"><span class="big">🔊</span><h3>Ascolta</h3><p>Il pulsante "Ascolta" legge ad alta voce spiegazioni e passaggi.</p></div>
       <div class="card"><span class="big">🧊</span><h3>Vedi in 3D</h3><p>Ruota grappolo, acino, tino e botte con il dito o il mouse.</p></div>
@@ -295,6 +298,11 @@ function infoPage() {
     <h2>📚 Fonti</h2><ul>${SOURCES.map((s) => `<li><a href="${s.u}" rel="noopener">${s.t}</a></li>`).join('')}</ul>
     <h2>💻 Codice</h2><p>Il progetto è open source: <a href="https://github.com/matterbi/ai-enology" rel="noopener">github.com/matterbi/ai-enology</a>. Puoi segnalare errori con una "issue".</p>`;
 }
+
+// ---------- Il mio file ----------
+const myCtx = () => ({ view, $, $$, speak, stopSpeak, canSpeak, TOPICS, MODELS, setCleanup });
+async function myList() { const m = await import('./mydocs.js'); return m.renderList(myCtx()); }
+async function myDoc(id) { const m = await import('./mydocs.js'); return m.renderDoc(myCtx(), id); }
 
 // ---------- Avvio ----------
 initA11y();
