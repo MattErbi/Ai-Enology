@@ -1,0 +1,16 @@
+{
+  "name": "ai-enology",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Web app di studio per Viticoltura ed Enologia (UniTrento): esercizi, immagini, modelli 3D, spiegazioni brevi.",
+  "type": "module",
+  "scripts": {
+    "build:3d": "esbuild src3d/models3d.js --bundle --minify --format=esm --outfile=vendor/models3d.js",
+    "start": "python3 -m http.server 8080",
+    "test": "node tests/logic.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "^0.187.0"
+  }
+}
